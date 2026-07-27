@@ -40,4 +40,12 @@ final class AdminAuthController
         header('Location: ' . base_url('/admin'));
         exit;
     }
+
+    public function logout(): void
+    {
+        Csrf::requireValid(isset($_POST['_csrf']) && is_string($_POST['_csrf']) ? $_POST['_csrf'] : null);
+        $this->auth->logout();
+        header('Location: ' . base_url('/admin/login'));
+        exit;
+    }
 }

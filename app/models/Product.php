@@ -89,7 +89,9 @@ final class Product
 
     public function categories(): array
     {
-        return $this->db->query('SELECT name,slug FROM categories WHERE is_active=1 ORDER BY sort_order,name')->fetchAll();
+        $statement = $this->db->prepare('SELECT name,slug FROM categories WHERE is_active=1 ORDER BY sort_order,name');
+        $statement->execute();
+        return $statement->fetchAll();
     }
 
     private function related(string $sql, int|string $id): array
