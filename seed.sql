@@ -40,6 +40,12 @@ SELECT id,'commercial','تجاری',2500000,3 FROM products;
 INSERT INTO licenses (product_id,type,title,price_modifier,domain_limit)
 SELECT id,'agency','آژانسی',6500000,10 FROM products;
 
+INSERT INTO evaluation_reports (product_id,security_status,installation_status,database_status,documentation_status,security_notes,installation_notes,database_notes,documentation_notes,evaluator_user_id) VALUES
+(1,'passed','passed','passed','passed','ورودی‌ها و سطح دسترسی بررسی شد.','نصب روی محیط آزمایشی موفق بود.','ساختار و ایندکس‌ها بررسی شد.','راهنمای نصب کامل است.',1),
+(2,'passed','passed','passed','warning','مورد بحرانی مشاهده نشد.','فرآیند نصب قابل تکرار است.','مهاجرت دیتابیس موفق بود.','بخش پشتیبان‌گیری نیازمند تکمیل است.',1),
+(3,'passed','passed','passed','passed','ممیزی سطح دسترسی تأیید شد.','استقرار آزمایشی موفق بود.','یکپارچگی داده تأیید شد.','مستندات فنی کامل است.',1),
+(4,'passed','passed','passed','passed','کنترل‌های امنیتی تأیید شد.','نصب بدون خطا انجام شد.','گزارش‌های مالی با داده نمونه آزموده شد.','راهنمای کاربری موجود است.',1);
+
 INSERT INTO needs (id,title,business_type,description,budget_min,budget_max,contact_name,contact_mobile,status,published_at) VALUES
 (1,'سیستم مدیریت سفارش تولیدی پوشاک','تولیدی پوشاک','ثبت سفارش، مراحل تولید و تحویل به مشتریان عمده.',15000000,30000000,'مشتری نمونه','09120000001','open',NOW()),
 (2,'سامانه رزرو مجموعه ورزشی','باشگاه ورزشی','رزرو سانس و پرداخت آنلاین برای چند شعبه.',20000000,40000000,'مشتری نمونه','09120000002','reviewing',NOW()),
