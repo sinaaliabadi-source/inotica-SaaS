@@ -18,6 +18,23 @@ function toman(int|float|string $amount): string
     return number_format((float) $amount, 0, '.', ',') . ' تومان';
 }
 
+function evaluation_label(string $level): string
+{
+    return ['unverified'=>'تأییدنشده', 'tested'=>'تست‌شده', 'audited'=>'ممیزی‌شده'][$level] ?? 'نامشخص';
+}
+
+function status_label(string $status): string
+{
+    return ['open'=>'باز', 'reviewing'=>'در حال بررسی', 'building'=>'در حال ساخت', 'closed'=>'بسته'][$status] ?? $status;
+}
+
+function query_url(array $changes): string
+{
+    $query = array_merge($_GET, $changes);
+    $query = array_filter($query, static fn (mixed $value): bool => is_scalar($value) && (string)$value !== '');
+    return '?' . http_build_query($query, '', '&', PHP_QUERY_RFC3986);
+}
+
 /** @return array{0:int,1:int,2:int} */
 function gregorian_to_jalali(int $gy, int $gm, int $gd): array
 {
