@@ -1,0 +1,4 @@
+<?php declare(strict_types=1); require dirname(__DIR__).'/layouts/header.php'; ?>
+<?php require dirname(__DIR__).'/partials/flash.php'; ?>
+<section class="auth-section"><div class="auth-card order-track-card"><div class="auth-icon">⌕</div><span class="eyebrow">پیگیری بدون ثبت‌نام</span><h1>سفارشت کجاست؟</h1><p>کد سفارش و موبایلی را که هنگام خرید وارد کردی بنویس.</p><form class="auth-form" method="post" action="<?= e(base_url('/order/track')) ?>"><?= Csrf::field() ?><label>کد سفارش<input name="order_code" dir="ltr" maxlength="32" placeholder="INO-260101-AB12CD34" required></label><label>شماره موبایل<input name="mobile" inputmode="numeric" pattern="09[0-9]{9}" maxlength="11" required></label><button class="button button-primary button-block">مشاهده سفارش</button></form></div></section>
+<?php require dirname(__DIR__).'/layouts/footer.php'; ?>
